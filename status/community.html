@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Hub - Incident Transparency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* --- ESTILOS ESPECÍFICOS DE COMMUNITY --- */
+        
+        .comm-hero {
+            background: linear-gradient(180deg, #f0f4f8 0%, #ffffff 100%);
+            padding: 160px 2rem 5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comm-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .comm-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* GRID DE CASOS */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: -3rem auto 4rem auto; /* Sube un poco sobre el hero */
+            padding: 0 2rem;
+        }
+
+        .case-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(0,0,0,0.08);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Pequeña barra de color superior */
+        .case-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 6px;
+            background: #e0e0e0; /* Color por defecto (Gris) */
+        }
+
+        /* Modificador para caso activo (SIIVMX) */
+        .case-card.inactive-case::before {
+            background: var(--error); /* Naranja/Amarillo de alerta */
+        }
+
+        .case-card.active-case::before {
+            background: var(--warning); /* Naranja/Amarillo de alerta */
+        }
+
+        .case-card.resolved-case::before {
+            background: var(--success); /* Verde de tranquilidad */
+        }
+
+        .domain-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .case-meta {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .pill-resolved { background: #e8f5e9; color: var(--success); }
+        .pill-compromised { background: #ffe8e8; color: var(--error); }
+        .pill-action { background: #fff3e0; color: #ff8f00; }
+
+        .view-more-container {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: transparent;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-main);
+            background: var(--text-main);
+            color: white;
+        }
+
+        /* Decoración sutil de fondo */
+        .bg-pattern {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 500px;
+            background-image: radial-gradient(#e1e4e8 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.5;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <section class="comm-hero">
+        <h1 class="comm-title">Community Alerts</h1>
+        <p class="comm-subtitle">
+            Transparency is our core value. We publish real-time reports on domains affected by global security vulnerabilities to help our community stay safe and compliant.
+        </p>
+    </section>
+
+    <div class="cases-grid">
+
+        <a href="../incidents/mix_dich_gluecklich/4051.html" class="case-card  active-case">
+            <div>
+                <div class="domain-name">
+                    mix-dich-gluecklich.de
+                    <span style="font-size: 1.2rem;">⚠️</span>
+                </div>
+                <div class="case-meta">Ticket #4051 • Detected 2d ago</div>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    SSL certificate mismatch caused temporary downtime. Auto-renewal script patched successfully.
+                </p>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <span class="status-pill pill-resolved">✓ Secure</span>
+            </div>
+        </a>
+
+        <a href="../incidents/inteco/4048.html" class="case-card resolved-case">
+            <div>
+                <div class="domain-name">inteco.ch</div>
+                <div class="case-meta">Ticket #4048 • Resolved</div>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    Minor latency in payment gateway integration. Redundant API nodes activated.
+                </p>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <span class="status-pill pill-resolved">✓ Secure</span>
+            </div>
+        </a>
+
+        <a href="../incidents/milanoguida/4042.html" class="case-card resolved-case">
+            <div>
+                <div class="domain-name">milanoguida.com</div>
+                <div class="case-meta">Ticket #4042 • Resolved</div>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    DDoS attempt mitigated by CloudShield. No data compromised. Traffic normalized.
+                </p>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <span class="status-pill pill-resolved">✓ Secure</span>
+            </div>
+        </a>
+
+        <a href="../incidents/eoisevilla/4039.html" class="case-card resolved-case">
+            <div>
+                <div class="domain-name">eoisevilla.com</div>
+                <div class="case-meta">Ticket #4039 • Resolved</div>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    Plugin conflict resolved. Database optimized for faster query response times.
+                </p>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <span class="status-pill pill-resolved">✓ Secure</span>
+            </div>
+        </a>
+
+                <a href="../incidents/siivmx/4056.html" class="case-card active-case">
+            <div>
+                <div class="domain-name">
+                    siivmx.com
+                    <span style="font-size: 1.2rem;">⚠️</span>
+                </div>
+                <div class="case-meta">Ticket #4056 • Detected 2h ago</div>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">
+                    Traffic anomalies and potential header injection detected. Authenticated owner action required.
+                </p>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <span class="status-pill pill-action">Action Required</span>
+            </div>
+        </a>
+
+        <a href="../incidents/e_voting_bfh/4035.html" class="case-card resolved-case">
+            <div>
+                <div class="domain-name">e-voting.bfh.ch</div>
+                <div class="case-meta">Ticket #4035 • Resolved</div>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    API rate limit adjusted for high-volume endpoints during product launch event.
+                </p>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <span class="status-pill pill-resolved">✓ Secure</span>
+            </div>
+        </a>
+
+        <a href="../incidents/retail_strellson/4030.html" class="case-card inactive-case">
+            <div>
+                <div class="domain-name">
+                    retail.strellson.com
+                    <span style="font-size: 1.2rem;">⚠️</span>
+                </div>
+                <div class="case-meta">Ticket #4030 • Detected 16d ago</div>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    Image optimization service restored after brief outage in EU-West region.
+                </p>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <span class="status-pill pill-compromised">Compromised - ACTION REQUIRED</span>
+            </div>
+        </a>
+
+        <a href="../incidents/iks1_accretech/4028.html" class="case-card resolved-case">
+            <div>
+                <div class="domain-name">
+                    iks1.accretech.com
+                    <span style="font-size: 1.2rem;">⚠️</span>
+                </div>
+                <div class="case-meta">Ticket #4028 • Resolving</div>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    DNS propagation completed. Global access verified across all edge nodes.
+                </p>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <span class="status-pill pill-resolved">✓ Secure - Action Required</span>
+            </div>
+        </a>
+
+        <a href="../incidents/abschluss_pullover/4025.html" class="case-card resolved-case">
+            <div>
+                <div class="domain-name">abschluss-pullover.de</div>
+                <div class="case-meta">Ticket #4035 • Resolved</div>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    API rate limit adjusted for high-volume endpoints during product launch event.
+                </p>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <span class="status-pill pill-resolved">✓ Secure</span>
+            </div>
+        </a>
+
+    </div>
+
+    <div class="view-more-container">
+        <a href="under_construction.html" class="btn-outline">View Archived Reports</a>
+    </div>
+
+    <script src="layout.js"></script>
+    <script>
+        loadHeader('.'); 
+    </script>
+</body>
+</html>

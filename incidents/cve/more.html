@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Reports - Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../../status/style.css">
+</head>
+<body>
+
+    <div class="container-more">
+        <h1>Incident Reports</h1>
+        <p class="subtitle">Complete history of system incidents and their resolution</p>
+
+        <div class="timeline">
+            <div class="incident ongoing">
+                <div class="incident-header">
+                    <div>
+                        <div class="incident-title">Email Service Performance Issues</div>
+                        <div class="incident-meta">
+                            <span>Started: 2026-02-03 10:15 UTC</span>
+                            <span>Duration: 3h 47m</span>
+                            <span>Impact: Medium</span>
+                        </div>
+                    </div>
+                    <div class="incident-type type-degradation">Degradation</div>
+                </div>
+                <div class="incident-description">
+                    Users are experiencing delays in email delivery. Our team is investigating increased queue sizes and has identified a bottleneck in the mail processing pipeline. Email functionality remains available but with reduced performance.
+                </div>
+                <div class="incident-updates">
+                    <div class="update">
+                        <div class="update-time">14:02 UTC - Update</div>
+                        <div>We've scaled up additional mail servers and are monitoring the queue reduction.</div>
+                    </div>
+                    <div class="update">
+                        <div class="update-time">12:30 UTC - Investigating</div>
+                        <div>Root cause identified as unexpected spike in email volume. Implementing mitigation measures.</div>
+                    </div>
+                    <div class="update">
+                        <div class="update-time">10:15 UTC - Identified</div>
+                        <div>Increased email delivery times detected. Investigation in progress.</div>
+                    </div>
+                </div>
+                <div class="status-badge status-ongoing">⚠ ONGOING</div>
+            </div>
+
+            <div class="incident resolved">
+                <div class="incident-header">
+                    <div>
+                        <div class="incident-title">Database Connection Pool Exhaustion</div>
+                        <div class="incident-meta">
+                            <span>Occurred: 2026-01-28 09:15 UTC</span>
+                            <span>Duration: 12m</span>
+                            <span>Impact: High</span>
+                        </div>
+                    </div>
+                    <div class="incident-type type-outage">Outage</div>
+                </div>
+                <div class="incident-description">
+                    A sudden traffic spike caused the database connection pool to reach maximum capacity, resulting in failed requests. The issue was resolved by increasing the connection pool size and optimizing long-running queries.
+                </div>
+                <div class="incident-updates">
+                    <div class="update">
+                        <div class="update-time">09:27 UTC - Resolved</div>
+                        <div>All systems restored. Connection pool increased from 500 to 1000. Query optimization deployed.</div>
+                    </div>
+                    <div class="update">
+                        <div class="update-time">09:20 UTC - Identified</div>
+                        <div>Connection pool exhaustion confirmed. Implementing emergency scaling procedures.</div>
+                    </div>
+                </div>
+                <div class="status-badge status-resolved">✓ RESOLVED</div>
+            </div>
+
+            <div class="incident resolved">
+                <div class="incident-header">
+                    <div>
+                        <div class="incident-title">Scheduled Maintenance - Security Updates</div>
+                        <div class="incident-meta">
+                            <span>Occurred: 2026-01-25 02:00 UTC</span>
+                            <span>Duration: 45m</span>
+                            <span>Impact: Low</span>
+                        </div>
+                    </div>
+                    <div class="incident-type type-maintenance">Maintenance</div>
+                </div>
+                <div class="incident-description">
+                    Scheduled maintenance window for applying critical security patches to web servers and load balancers. All services were gracefully degraded during the maintenance window with minimal user impact.
+                </div>
+                <div class="status-badge status-resolved">✓ COMPLETED</div>
+            </div>
+
+            <div class="incident resolved">
+                <div class="incident-header">
+                    <div>
+                        <div class="incident-title">CDN Edge Node Failure - EU Region</div>
+                        <div class="incident-meta">
+                            <span>Occurred: 2026-01-15 22:47 UTC</span>
+                            <span>Duration: 45m</span>
+                            <span>Impact: Low</span>
+                        </div>
+                    </div>
+                    <div class="incident-type type-outage">Outage</div>
+                </div>
+                <div class="incident-description">
+                    A single CDN edge node in Frankfurt experienced hardware failure. Traffic was automatically rerouted to Amsterdam and Paris nodes. Users in central Europe may have experienced slightly increased latency during the incident.
+                </div>
+                <div class="incident-updates">
+                    <div class="update">
+                        <div class="update-time">23:32 UTC - Resolved</div>
+                        <div>Failed node replaced. All CDN nodes operational. Traffic distribution normalized.</div>
+                    </div>
+                    <div class="update">
+                        <div class="update-time">23:00 UTC - Mitigated</div>
+                        <div>Automatic failover successful. Impact minimized. Hardware replacement in progress.</div>
+                    </div>
+                </div>
+                <div class="status-badge status-resolved">✓ RESOLVED</div>
+            </div>
+
+            <div class="incident resolved">
+                <div class="incident-header">
+                    <div>
+                        <div class="incident-title">API Rate Limit Misconfiguration</div>
+                        <div class="incident-meta">
+                            <span>Occurred: 2026-01-08 14:22 UTC</span>
+                            <span>Duration: 8m</span>
+                            <span>Impact: Medium</span>
+                        </div>
+                    </div>
+                    <div class="incident-type type-degradation">Degradation</div>
+                </div>
+                <div class="incident-description">
+                    A configuration change inadvertently reduced API rate limits to 50% of intended capacity. This caused legitimate API requests to be throttled. Issue was quickly identified and rolled back.
+                </div>
+                <div class="status-badge status-resolved">✓ RESOLVED</div>
+            </div>
+
+            <div class="incident resolved">
+                <div class="incident-header">
+                    <div>
+                        <div class="incident-title">Security Incident - DDoS Attack Mitigated</div>
+                        <div class="incident-meta">
+                            <span>Occurred: 2025-12-30 18:45 UTC</span>
+                            <span>Duration: 2h 15m</span>
+                            <span>Impact: Low</span>
+                        </div>
+                    </div>
+                    <div class="incident-type type-security">Security</div>
+                </div>
+                <div class="incident-description">
+                    A distributed denial-of-service attack targeted our infrastructure. Our DDoS protection systems successfully mitigated the attack with minimal impact to legitimate users.
+                </div>
+                <div class="incident-updates">
+                    <div class="update">
+                        <div class="update-time">21:00 UTC - Resolved</div>
+                        <div>Attack subsided. All mitigation measures remain active. No data breach detected.</div>
+                    </div>
+                    <div class="update">
+                        <div class="update-time">19:30 UTC - Mitigating</div>
+                        <div>DDoS protection rules deployed. Attack traffic being filtered effectively.</div>
+                    </div>
+                    <div class="update">
+                        <div class="update-time">18:45 UTC - Detected</div>
+                        <div>Abnormal traffic pattern detected. DDoS attack confirmed. Activating protection measures.</div>
+                    </div>
+                </div>
+                <div class="status-badge status-resolved">✓ RESOLVED</div>
+            </div>
+        </div>
+
+        <a href="../../status/index.html" class="back-link">← Back to Status</a>
+    </div>
+
+    <script src="../../status/layout.js"></script>
+    <script>
+        loadHeader('../../status'); 
+    </script>
+</body>
+</html>

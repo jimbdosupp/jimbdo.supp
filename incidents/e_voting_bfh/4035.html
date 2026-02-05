@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Report - Resolved</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../status/style.css">
+    <style>
+        .incident-hero { text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-color); }
+        .domain-badge { display: inline-block; background: #e8f5e9; color: var(--success); padding: 0.5rem 1.5rem; border-radius: 30px; font-family: 'JetBrains Mono'; font-weight: 700; margin-bottom: 1rem; border: 1px solid var(--success); }
+        .status-indicator { display: inline-flex; align-items: center; gap: 8px; background: #e8f5e9; color: var(--success); padding: 0.5rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem; margin-top: 1rem; }
+        .info-card { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; }
+        .timeline-item { border-left: 2px solid var(--success); padding-left: 1.5rem; margin-bottom: 1.5rem; position: relative; }
+        .timeline-item::before { content: ''; position: absolute; left: -5px; top: 0; width: 8px; height: 8px; background: var(--success); border-radius: 50%; }
+        .time { font-size: 0.85rem; color: var(--text-secondary); font-family: 'JetBrains Mono'; }
+        .login-box { background: #f9f9f9; padding: 2rem; border-radius: 8px; text-align: center; margin-top: 3rem; border: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="incident-hero">
+            <div class="domain-badge">DOMAIN: e-voting.bfh.ch</div>
+            
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Security Incident Report #4035</h1>
+            <p style="color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+                Routine security audit identified a minor configuration issue. The system has been automatically patched and verified.
+            </p>
+            <div class="status-indicator">✓ STATUS: RESOLVED & SECURE</div>
+        </div>
+
+        <div class="info-card">
+            <h3 style="margin-bottom: 1rem;">Incident Timeline</h3>
+            <div class="timeline-item">
+                <div class="time">2026-02-02 14:00 UTC</div>
+                <p>Automated scan detected expired SSL certificate chain.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="time">2026-02-02 14:05 UTC</div>
+                <p>Traffic re-routed to backup secure load balancer.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="time">2026-02-02 14:15 UTC</div>
+                <p>New certificate issued and deployed. Full service restored.</p>
+            </div>
+        </div>
+
+        <div class="secure-access-box">
+            <h2 style="margin-bottom: 1rem;">Detailed Forensic Analysis</h2>
+            <p style="color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+                Due to the sensitive nature of the data involved (potential exposure of subscriber DB and E2EE keys), the full technical report and <strong>remediation tools</strong> are hosted in our secure encrypted vault.
+            </p>
+
+            <a href="index.html" class="access-btn">Access Secure Dashboard</a>
+
+            <div class="security-disclaimer">
+                <strong>⚠️ SECURITY NOTICE:</strong> 
+                This area is restricted to the domain owner. Access requires the security code sent to your registered email.
+                <br><br>
+                For security reasons, <strong>IP address logging is active.</strong> Three (3) failed authentication attempts will result in an immediate 24-hour lockout and IP ban to prevent brute-force attacks.
+            </div>
+        </div>
+
+        <a href="../../status/community.html" class="back-link">← Back to Community</a>
+    </div>
+    <script src="../../status/layout.js"></script>
+    <script>loadHeader('../../status');</script>
+</body>
+</html>

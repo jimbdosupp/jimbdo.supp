@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Under Construction - Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Estilos específicos para esta página */
+        .construction-container {
+            padding-top: 140px; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-bottom: 4rem;
+            background: var(--bg-color); 
+        }
+
+        .icon-construction {
+            font-size: 8rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        .title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .desc {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .progress-bar {
+            width: 300px;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 70%;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--primary),
+                var(--primary) 10px,
+                #005ce6 10px,
+                #005ce6 20px
+            );
+            background-size: 200% 200%;
+            animation: stripeMove 1s linear infinite;
+        }
+
+        @keyframes stripeMove {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="construction-container">
+        <div class="icon-construction">🚧</div>
+        <h1 class="title">Work in Progress</h1>
+        <p class="desc">
+            We are currently building this section of the Support Center to serve you better. 
+            Check back soon for updates regarding this feature.
+        </p>
+        
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <a href="index.html" class="cta-button">Return to Dashboard</a>
+    </main>
+
+    <script src="layout.js"></script>
+    <script>
+        // Cargamos el header indicando que estamos en la raíz ('.')
+        loadHeader('.'); 
+    </script>
+</body>
+</html>

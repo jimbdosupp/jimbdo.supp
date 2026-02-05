@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Incident Report - Action Required</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../status/style.css">
+    <style>
+        .incident-hero { text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-color); }
+        .domain-badge { display: inline-block; background: #fff3e0; color: #ff8f00; padding: 0.5rem 1.5rem; border-radius: 30px; font-family: 'JetBrains Mono'; font-weight: 700; margin-bottom: 1rem; border: 1px solid #ff8f00; }
+        .status-indicator { display: inline-flex; align-items: center; gap: 8px; background: #fff3e0; color: #ff8f00; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem; margin-top: 1rem; }
+        .info-card { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; border-left: 4px solid #ff8f00; }
+        .login-box { background: #f9f9f9; padding: 2rem; border-radius: 8px; text-align: center; margin-top: 3rem; border: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="incident-hero">
+            <div class="domain-badge">DOMAIN: mix-dich-gluecklich.de</div>
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Security Incident Report #4051</h1>
+            <p style="color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+                DNS propagation issues detected in Asia-Pacific region. Manual verification required to ensure global availability.
+            </p>
+            <div class="status-indicator">⚠ STATUS: OWNER ACTION REQUIRED</div>
+        </div>
+
+        <div class="info-card">
+            <h3 style="margin-bottom: 1rem;">Technical Details</h3>
+            <p style="color: var(--text-secondary); line-height: 1.6;">
+                Our monitoring probes detected a timeout in the DNS resolution for the sub-domain 'iks1'. This may be caused by a misconfigured CNAME record or an expired domain registration.
+                <br><br>
+                <strong>Impact:</strong> Users in Japan and Korea may experience connection errors (ERR_NAME_NOT_RESOLVED).
+            </p>
+        </div>
+
+        <div class="secure-access-box">
+            <h2 style="margin-bottom: 1rem;">Detailed Forensic Analysis</h2>
+            <p style="color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+                Due to the sensitive nature of the data involved (potential exposure of subscriber DB and E2EE keys), the full technical report and <strong>remediation tools</strong> are hosted in our secure encrypted vault.
+            </p>
+
+            <a href="index.html" class="access-btn">Access Secure Dashboard</a>
+
+            <div class="security-disclaimer">
+                <strong>⚠️ SECURITY NOTICE:</strong> 
+                This area is restricted to the domain owner. Access requires the security code sent to your registered email.
+                <br><br>
+                For security reasons, <strong>IP address logging is active.</strong> Three (3) failed authentication attempts will result in an immediate 24-hour lockout and IP ban to prevent brute-force attacks.
+            </div>
+        </div>
+
+        <a href="../../status/community.html" class="back-link">← Back to Community</a>
+    </div>
+    <script src="../../status/layout.js"></script>
+    <script>loadHeader('../../status');</script>
+</body>
+</html>

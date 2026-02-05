@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historical Performance - Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container-performance">
+        <h1 class="h1-performance">Historical Performance</h1>
+        <h2 class="h2-performance">This is a live preview of the monitoring dashboard we implement for our premium clients.</h2>
+
+        <div class="chart-container">
+            <div class="chart-title">Uptime - Last 90 Days</div>
+            <div class="timeline-performance" id="uptimeChart"></div>
+            <div class="timeline-labels-performance">
+                <span>90 days ago</span>
+                <span>60 days ago</span>
+                <span>30 days ago</span>
+                <span>Today</span>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" style="color: var(--success);">99.98%</div>
+                <div class="stat-label">Average Uptime</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">42ms</div>
+                <div class="stat-label">Avg Response Time</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Incidents (90d)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">23min</div>
+                <div class="stat-label">Avg Resolution Time</div>
+            </div>
+        </div>
+
+        <div class="incidents-list">
+            <h2 style="margin-bottom: 2rem; color: var(--text-main);">Recent Incidents</h2>
+            
+            <div class="incident-item resolved">
+                <div class="incident-header-performance">
+                    <div class="incident-title-performance">✓ Email Service Degradation</div>
+                    <div class="incident-date">2026-02-01 14:23 UTC</div>
+                </div>
+                <p>Email delivery experienced delays due to increased queue size. Issue resolved by scaling mail servers.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--success); font-weight: 600;">Resolved in 18 minutes</p>
+            </div>
+
+            <div class="incident-item resolved">
+                <div class="incident-header-performance">
+                    <div class="incident-title-performance">✓ Database Connection Spike</div>
+                    <div class="incident-date">2026-01-28 09:15 UTC</div>
+                </div>
+                <p>Unexpected traffic spike caused database connection pool exhaustion. Increased pool size and optimized queries.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--success); font-weight: 600;">Resolved in 12 minutes</p>
+            </div>
+
+            <div class="incident-item resolved">
+                <div class="incident-header-performance">
+                    <div class="incident-title-performance">✓ CDN Edge Node Failure</div>
+                    <div class="incident-date">2026-01-15 22:47 UTC</div>
+                </div>
+                <p>Single edge node in EU region went offline. Traffic automatically rerouted to nearby nodes.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--success); font-weight: 600;">Resolved in 45 minutes</p>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-link">← Back to Current Status</a>
+    </div>
+
+    <script src="layout.js"></script>
+    <script>
+        loadHeader('.'); 
+    </script>
+
+    <script>
+        const timeline = document.getElementById('uptimeChart');
+        for (let i = 0; i < 90; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'timeline-bar-performance';
+            
+            const random = Math.random();
+            if (i === 30) {
+                bar.className += ' degraded';
+                bar.style.height = '70%';
+                bar.title = "Minor Degradation";
+            } else if (i === 55) {
+                bar.className += ' incident-performance';
+                bar.style.height = '30%';
+                bar.title = "Major Outage";
+            } else if (i === 2) {
+                bar.className += ' degraded';
+                bar.style.height = '85%';
+                bar.title = "Performance Dip";
+            } else {
+                bar.style.height = Math.random() * 10 + 90 + '%';
+            }
+            
+            timeline.appendChild(bar);
+        }
+    </script>
+</body>
+</html>

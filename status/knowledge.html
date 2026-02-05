@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Base - Help Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* --- ESTILOS ESPECÍFICOS PARA KNOWLEDGE BASE --- */
+        
+        .kb-hero {
+            background: #f5f7f9;
+            padding: 160px 2rem 4rem 2rem; /* Padding top alto para el header fijo */
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .kb-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        /* Barra de búsqueda simulada */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1.2rem 1.5rem 1.2rem 3.5rem;
+            border-radius: 50px;
+            border: 1px solid #ccc;
+            font-size: 1.1rem;
+            font-family: 'Outfit', sans-serif;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 4px 20px rgba(0, 102, 255, 0.15);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 1.2rem;
+        }
+
+        /* Grid de Categorías */
+        .categories-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .cat-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            border-color: var(--primary);
+        }
+
+        .cat-icon {
+            width: 60px;
+            height: 60px;
+            background: #e3f2fd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cat-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .cat-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Sección de Artículos Populares */
+        .faq-section {
+            background: white;
+            padding: 4rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-header {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .article-link {
+            display: block;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.2s ease;
+        }
+
+        .article-link:hover {
+            color: var(--primary);
+        }
+
+        .article-link span:last-child {
+            color: #ccc;
+        }
+
+        /* Banner de Ayuda Extra */
+        .help-banner {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .help-btn {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .help-btn:hover {
+            background: #005ce6;
+            transform: scale(1.05);
+        }
+
+    </style>
+</head>
+<body>
+
+    <section class="kb-hero">
+        <h1 class="kb-title">Advice and answers from the Jimbo Team</h1>
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" placeholder="Search for articles (e.g., 'Connect Domain', 'SSL', 'Billing')...">
+        </div>
+    </section>
+
+    <section class="categories-section">
+        <div class="cat-grid">
+            <a href="under_construction.html" class="cat-card">
+                <div class="cat-icon">🚀</div>
+                <div class="cat-title">Getting Started</div>
+                <p class="cat-desc">Everything you need to know to build your first website or store.</p>
+            </a>
+
+            <a href="under_construction.html" class="cat-card">
+                <div class="cat-icon">🌐</div>
+                <div class="cat-title">Domains & Email</div>
+                <p class="cat-desc">Connect your custom domain, set up forwarding, and manage DNS.</p>
+            </a>
+
+            <a href="../incidents/cve/cve.html" class="cat-card">
+                <div class="cat-icon" style="background: #ffebee; color: var(--error);">🛡️</div>
+                <div class="cat-title">Security Center</div>
+                <p class="cat-desc">SSL Certificates, GDPR compliance, and incident reporting.</p>
+            </a>
+
+            <a href="under_construction.html" class="cat-card">
+                <div class="cat-icon">💳</div>
+                <div class="cat-title">Billing & Account</div>
+                <p class="cat-desc">Manage your subscription, invoices, and payment methods.</p>
+            </a>
+
+            <a href="under_construction.html" class="cat-card">
+                <div class="cat-icon">🎨</div>
+                <div class="cat-title">Design & Editor</div>
+                <p class="cat-desc">Tips for layouts, fonts, colors, and using the style editor.</p>
+            </a>
+
+            <a href="under_construction.html" class="cat-card">
+                <div class="cat-icon">📈</div>
+                <div class="cat-title">SEO & Statistics</div>
+                <p class="cat-desc">Improve your ranking on Google and understand your visitors.</p>
+            </a>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2 class="faq-header">Most Popular Articles</h2>
+        
+        <a href="under_construction.html" class="article-link">
+            How do I connect an external domain?
+            <span>→</span>
+        </a>
+        <a href="under_construction.html" class="article-link">
+            Setting up email forwarding
+            <span>→</span>
+        </a>
+        <a href="under_construction.html" class="article-link">
+            Why is my website in maintenance mode?
+            <span>→</span>
+        </a>
+        <a href="under_construction.html" class="article-link">
+            Understanding your invoice
+            <span>→</span>
+        </a>
+        <a href="under_construction.html" class="article-link">
+            How to enable two-factor authentication (2FA)
+            <span>→</span>
+        </a>
+    </section>
+
+    <div class="help-banner">
+        <h2 style="font-size: 2rem; margin-bottom: 1rem;">Can't find what you're looking for?</h2>
+        <p style="color: #ccc; max-width: 600px; margin: 0 auto;">
+            If you are experiencing technical difficulties, downtime, or suspect a security vulnerability, please contact our specialized support team immediately.
+        </p>
+        
+        <a href="../incidents/cve/report_a_incident.html" class="help-btn">Contact Support & Report Incident</a>
+    </div>
+
+    <script src="layout.js"></script>
+    <script>
+        // Cargamos el header indicando que estamos en la raíz de status ('.')
+        loadHeader('.'); 
+    </script>
+</body>
+</html>

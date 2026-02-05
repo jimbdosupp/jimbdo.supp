@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVE Security Incidents - Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../../status/style.css">
+</head>
+<body>
+
+    <div class="container-cve">
+        <h1 class="h1-cve">CVE Security Incidents</h1>
+        <p class="subtitle">Common Vulnerabilities and Exposures affecting our infrastructure</p>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterBySeverity('all')">All</button>
+            <button class="filter-btn" onclick="filterBySeverity('critical')">Critical</button>
+            <button class="filter-btn" onclick="filterBySeverity('high')">High</button>
+            <button class="filter-btn" onclick="filterBySeverity('medium')">Medium</button>
+            <button class="filter-btn" onclick="filterBySeverity('low')">Low</button>
+        </div>
+
+        <div class="cve-list">
+            <div class="cve-card critical" data-severity="critical">
+                <div class="cve-header">
+                    <div class="cve-id">CVE-2026-0142</div>
+                    <div class="severity-badge severity-critical">Critical</div>
+                </div>
+                <div class="cve-title">Remote Code Execution in Apache HTTP Server</div>
+                <div class="cve-description">
+                    A critical vulnerability has been discovered in Apache HTTP Server versions 2.4.52 and earlier that allows remote attackers to execute arbitrary code.
+                </div>
+                <div class="cve-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">CVSS:</span>
+                        <span class="cvss-score" style="color: var(--critical);">9.8</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Published:</span>
+                        <span>2026-01-28</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Status:</span>
+                        <span style="color: var(--success); font-weight: bold;">Patched</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cve-card high" data-severity="high">
+                <div class="cve-header">
+                    <div class="cve-id">CVE-2026-0089</div>
+                    <div class="severity-badge severity-high">High</div>
+                </div>
+                <div class="cve-title">SQL Injection in PostgreSQL Extension</div>
+                <div class="cve-description">
+                    Multiple SQL injection vulnerabilities in the contrib/pgcrypto extension allow authenticated users to execute arbitrary SQL commands.
+                </div>
+                <div class="cve-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">CVSS:</span>
+                        <span class="cvss-score" style="color: var(--high);">8.1</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Published:</span>
+                        <span>2026-01-22</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Status:</span>
+                        <span>Mitigated</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cve-card high" data-severity="high">
+                <div class="cve-header">
+                    <div class="cve-id">CVE-2025-1247</div>
+                    <div class="severity-badge severity-high">High</div>
+                </div>
+                <div class="cve-title">Privilege Escalation in Linux Kernel</div>
+                <div class="cve-description">
+                    A use-after-free vulnerability in the Linux kernel's netfilter subsystem allows local users to escalate privileges to root.
+                </div>
+                <div class="cve-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">CVSS:</span>
+                        <span class="cvss-score" style="color: var(--high);">7.8</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Status:</span>
+                        <span style="color: var(--warning);">Under Review</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cve-card medium" data-severity="medium">
+                <div class="cve-header">
+                    <div class="cve-id">CVE-2025-0923</div>
+                    <div class="severity-badge severity-medium">Medium</div>
+                </div>
+                <div class="cve-title">Cross-Site Scripting in React Router</div>
+                <div class="cve-description">
+                    A reflected XSS vulnerability in React Router allows attackers to inject malicious scripts through URL parameters.
+                </div>
+                <div class="cve-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">CVSS:</span>
+                        <span class="cvss-score" style="color: #f9a825;">6.1</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Status:</span>
+                        <span style="color: var(--success);">Patched</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cve-card low" data-severity="low">
+                <div class="cve-header">
+                    <div class="cve-id">CVE-2025-0456</div>
+                    <div class="severity-badge severity-low">Low</div>
+                </div>
+                <div class="cve-title">Information Disclosure in Nginx</div>
+                <div class="cve-description">
+                    A minor information disclosure vulnerability in Nginx versions 1.22.0 allows attackers to obtain sensitive information via error messages.
+                </div>
+                <div class="cve-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">CVSS:</span>
+                        <span class="cvss-score" style="color: var(--low);">3.7</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Status:</span>
+                        <span>Scheduled</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="../../status/index.html" class="back-link">← Back to Support</a>
+    </div>
+
+    <script>
+        function filterBySeverity(severity) {
+            const cards = document.querySelectorAll('.cve-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Estilo visual de botones
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Lógica de filtrado
+            cards.forEach(card => {
+                if (severity === 'all' || card.dataset.severity === severity) {
+                    card.style.display = 'block';
+                    // Animación simple de entrada
+                    card.style.animation = 'fadeIn 0.5s ease';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+    <script src="../../status/layout.js"></script>
+    <script>
+        loadHeader('../../status'); 
+    </script>
+</body>
+</html>
